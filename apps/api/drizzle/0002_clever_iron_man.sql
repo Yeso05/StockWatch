@@ -1,0 +1,8 @@
+ALTER TABLE "stock_transactions" ADD CONSTRAINT "stock_transactions_organization_product_fk" FOREIGN KEY ("organization_id","product_id") REFERENCES "public"."products"("organization_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "stock_transactions" ADD CONSTRAINT "stock_transactions_organization_actor_fk" FOREIGN KEY ("organization_id","actor_id") REFERENCES "public"."users"("organization_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "products" ADD CONSTRAINT "products_organization_id_unique" UNIQUE("organization_id","id");--> statement-breakpoint
+ALTER TABLE "users" ADD CONSTRAINT "users_organization_id_unique" UNIQUE("organization_id","id");--> statement-breakpoint
+ALTER TABLE "products" ADD CONSTRAINT "products_quantity_nonnegative_check" CHECK ("products"."quantity" >= 0);--> statement-breakpoint
+ALTER TABLE "products" ADD CONSTRAINT "products_threshold_nonnegative_check" CHECK ("products"."low_stock_threshold" >= 0);--> statement-breakpoint
+ALTER TABLE "stock_transactions" ADD CONSTRAINT "stock_transactions_balance_check" CHECK ("stock_transactions"."quantity_before" + "stock_transactions"."quantity_delta" = "stock_transactions"."quantity_after" and "stock_transactions"."quantity_after" >= 0);--> statement-breakpoint
+ALTER TABLE "stock_transactions" ADD CONSTRAINT "stock_transactions_delta_nonzero_check" CHECK ("stock_transactions"."quantity_delta" <> 0);

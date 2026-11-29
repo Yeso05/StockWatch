@@ -1,0 +1,17 @@
+{
+  "name": "stockwatch",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace @stockwatch/api",
+    "dev:mobile": "npm run start --workspace @stockwatch/mobile",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run db:generate --workspace @stockwatch/api",
+    "db:migrate": "npm run db:migrate --workspace @stockwatch/api"
+  }
+}
